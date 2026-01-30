@@ -1,0 +1,14 @@
+[Unit]
+Description=Assign static IP for PSX SMB share on detected ethernet interface
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+# El servicio será generado por setup.sh con la interfaz correcta; estas líneas son plantilla illustrative.
+ExecStart=/bin/sh -c '/sbin/ip addr add 192.168.2.1/24 dev eth0 2>/dev/null || true'
+ExecStart=/bin/sh -c '/sbin/ip link set eth0 up 2>/dev/null || true'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
